@@ -2,7 +2,9 @@
 
 A ReVanced patch bundle with Sync for Reddit patches. The bundle is separate from
 the official ReVanced bundle and from TheLastWallaby's `revanced-redditsync`
-bundle. All three bundles can load at the same time.
+bundle. Load it with TheLastWallaby's bundle: since v0.7.0 that bundle already
+includes the official Sync patches, so do not load the official ReVanced bundle
+too.
 
 ## Patches
 
@@ -49,11 +51,11 @@ not keep an API dump.
 
 ## Use with ReVanced CLI
 
-ReVanced CLI accepts more than one bundle per run. Bundle order does not matter.
+ReVanced CLI accepts more than one bundle per run. Bundle order does not matter;
+the patcher orders patches by name.
 
 ```sh
 java -jar revanced-cli.jar patch \
-  -p revanced-patches.rvp -b \
   -p thelastwallaby.rvp -b \
   -p patches-0.1.0.rvp -b \
   -o sync-patched.apk \
@@ -80,6 +82,14 @@ https://raw.githubusercontent.com/zanardob/sync-patched/main/bundles/stable.json
 6. Keep auto-update on.
 
 The feed points at the `patches.rvp` of the newest release.
+Also add TheLastWallaby's feed:
+
+```
+https://raw.githubusercontent.com/TheLastWallaby/revanced-redditsync/main/bundles/stable.json
+```
+
+Select the default patches of TheLastWallaby's bundle and both patches of this
+bundle. Select no patches from the official ReVanced bundle.
 
 Another option is to download `patches.rvp` from Releases and add it as a local
 source. Manager keeps one patch list per source and combines the lists at patch

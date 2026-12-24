@@ -190,7 +190,9 @@ val postTextActionsPatch = bytecodePatch(
 
         val postOptions = sheet.methods.firstOrNull { it.name == "o2" }
             ?: throw PatchException("No o2 in $SHEET")
-        postOptions.addInstructionsWithLabels(postOptions.implementation!!.instructions.count() - 1, selectTextRow)
+        // The last five instructions bind the Share row and return. Later Sync patches match that
+        // tail, so insert the new row before it.
+        postOptions.addInstructionsWithLabels(postOptions.implementation!!.instructions.count() - 5, selectTextRow)
 
         // The sheet dispatches on the row id, and a row built at runtime has none, so the new row
         // and the button of the dialog it opens are recognized by their tags instead.
